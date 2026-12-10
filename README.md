@@ -1,6 +1,6 @@
 # Orbit barber chair
 
-A barber chair with a swinging seat, so the barber can sit while cutting hair. Final year project, Kigali, Rwanda.
+A barber chair with a swinging seat, so the barber can sit while cutting hair. Final year project by KATUSHABE Apophia, Computer Science, NPC, Kigali, Rwanda. Supervisor: CYAKWE Meble.
 
 ![Side view of the chair: client seat at 400 mm, barber seat at 750 mm, swing arm 700 mm](chair-side-view.png)
 
