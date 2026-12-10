@@ -14,6 +14,10 @@ Orbit joins a saddle seat to the client chair with an arm that swings 270° arou
 
 ## Run it
 
+**Online:** [apophiah.github.io/orbit-barber-chair](https://apophiah.github.io/orbit-barber-chair/)
+
+**On your computer:**
+
 1. Download the project: **Code > Download ZIP**, then extract it.
 2. Double-click `index.html`. It opens in Chrome, Edge or Firefox.
 3. Press **Play one haircut**, or drag the picture to look around.
