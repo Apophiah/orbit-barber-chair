@@ -7,6 +7,7 @@ A barber chair with a swinging seat, so the barber can sit while cutting hair.
 1. Open the `orbit-chair` folder.
 2. Double-click `index.html`. It opens in Chrome, Edge or Firefox.
 3. Press **Play one haircut**, or drag the picture to look around.
+4. Click **Research report** in the top menu to read the full report.
 
 There is nothing to install. The 3D model needs internet. Without it, the side drawing, calculators and instructions still work.
 
