@@ -109,8 +109,8 @@ figure{margin:20px 0 0}figcaption{font-size:15px;margin-top:8px}.side{display:bl
 <li><b>Make a mock-up.</b> Use wood and cardboard at the sizes in the side drawing. Sit on a strong stool at the barber height and check knee space and reach.</li>
 <li><b>Prepare the client chair.</b> Check that its seat goes down to 400 mm and that at least 110 mm of fixed, round column is free above the base plate. Bolt the base to a concrete floor.</li>
 <li><b>Make the hub.</b> Fit the two bearings in the steel housing, one above the other, around the fixed column. It must turn freely without rocking.</li>
-<li><b>Make the arm.</b> Weld the 60 × 40 mm tube to the hub. Slide the 50 × 30 mm tube inside it, keep at least 150 mm of overlap, and lock it with two bolts.</li>
-<li><b>Add the wheel frame.</b> Weld the 520 mm cross bar under the post position. Fit the wheels 440 mm apart, pointing along the curve.</li>
+<li><b>Make the arm.</b> Weld the 70 × 50 mm tube to the hub. Slide the 60 × 40 mm tube inside it, keep at least 150 mm of overlap, and lock it with two bolts.</li>
+<li><b>Add the wheel frame.</b> Weld the 680 mm cross bar under the post position. Fit the wheels 600 mm apart, pointing along the curve.</li>
 <li><b>Fit the post and saddle.</b> Put the gas lift directly above the wheel line, then bolt on the saddle. Never cut, weld or open the gas lift.</li>
 <li><b>Add the stops and brake.</b> Set the stops at 135° on each side. Adjust the brake so it grips when the barber sits down fully.</li>
 <li><b>Finish.</b> Round every sharp edge, paint the steel, fit the hair guards, then do all the tests below.</li></ol></div></section>
@@ -119,13 +119,13 @@ figure{margin:20px 0 0}figcaption{font-size:15px;margin-top:8px}.side{display:bl
 <div class="two"><div><label for="kg">Barber weight to check (kg)</label><input type="number" id="kg" min="40" max="200" value="150" style="max-width:180px">
 <p style="margin-top:14px">A safety factor of 2 means the part should hold twice the load. The calculation assumes a 700 mm arm, ordinary 235 MPa steel, and a sideways push of 20% of body weight at 750 mm.</p></div>
 <div><dl id="strout"></dl></div></div>
-<p class="note">The tipping and lost-wheel results are the weak points. Have an engineer review them, along with the welds, hub and floor bolts, which are not calculated here.</p>
-<details><summary>Show the formulas</summary><p style="margin-top:10px">Wheel load = weight ÷ 2. Push moment = 0.20 × weight × 9.81 × 0.75 m. Tipping resistance = weight × 9.81 × 0.22 m. Lost-wheel moment = weight × 9.81 × 0.70 m. Arm stress = moment ÷ 5,685 mm³, the section modulus of the smaller 50 × 30 × 3 mm tube. Safety factor = 235 ÷ stress.</p></details></div></section>
+<p class="note">Setting the wheels 600 mm apart and using a stronger arm brings every factor to 2 or more at 150 kg. An engineer must still check the welds, hub and floor bolts, which are not calculated here.</p>
+<details><summary>Show the formulas</summary><p style="margin-top:10px">Wheel load = weight ÷ 2. Push moment = 0.20 × weight × 9.81 × 0.75 m. Tipping resistance = weight × 9.81 × 0.30 m. Lost-wheel moment = weight × 9.81 × 0.70 m. Arm stress = moment ÷ 11,501 mm³, the section modulus of the smaller 60 × 40 × 4 mm tube. Safety factor = 235 ÷ stress.</p></details></div></section>
 
 <section class="band" id="tests"><div class="in"><h2>Test before anyone works on it</h2>
 <table class="stack"><thead><tr><th>Test</th><th>What to do</th><th>Pass when</th></tr></thead><tbody>
 <tr><td>Static load</td><td>Place 300 kg of sandbags on the seat for 10 minutes, with people standing clear</td><td>No crack, bend or sinking</td></tr>
-<tr><td>Tipping</td><td>Load 75 kg, then pull sideways at 750 mm height with 150 N (about 15 kg on a spring scale)</td><td>Both wheels stay on the floor</td></tr>
+<tr><td>Tipping</td><td>Load 75 kg, then pull sideways at 750 mm height with 250 N (about 25 kg on a spring scale)</td><td>Both wheels stay on the floor</td></tr>
 <tr><td>Swing</td><td>Swing from stop to stop 5,000 times with 75 kg</td><td>Hub still turns smoothly with no new looseness</td></tr>
 <tr><td>Brake</td><td>Sit down fully and push sideways by hand</td><td>Seat does not roll</td></tr>
 <tr><td>Hair</td><td>Roll through cut hair for 15 minutes</td><td>Wheels still turn; cleaning takes under 2 minutes</td></tr>
@@ -146,7 +146,7 @@ const rows=a=>a.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 // All lengths in mm. Body proportions are fractions of standing height.
 function fit(barber,client){const seat=clamp(.44*barber,620,850),elbow=seat+.14*barber,cs=clamp(elbow+60-.382*client,400,600);
  return{seat,elbow,cs,neck:cs+.382*client-elbow,top:cs+.518*client-elbow}}
-function strength(kg){const W=kg*9.81,Z=5685,push=.2*W*.75,lost=W*.7;return{wheel:kg/2,tip:W*.22/push,arm:235/(push*1000/Z),lost:235/(lost*1000/Z)}}
+function strength(kg){const W=kg*9.81,Z=11501,push=.2*W*.75,lost=W*.7;return{wheel:kg/2,tip:W*.3/push,arm:235/(push*1000/Z),lost:235/(lost*1000/Z)}}
 let F,hB,hC;
 function calc(){hB=num('bh')*10;hC=num('ch')*10;F=fit(hB,hC);const r=x=>Math.round(x/5)*5,h=num('cl')*num('mi')/60,s=h*num('sh')/100;
  $('fitout').innerHTML=rows([['Set barber seat to',r(F.seat)+' mm'],['Set client seat to',r(F.cs)+' mm'],["Client's neck above barber's elbows",Math.round(F.neck)+' mm'],['Top of head above elbows',Math.round(F.top)+' mm'],['Standing time without Orbit',h.toFixed(1)+' hours'],['Standing time with Orbit',(h-s).toFixed(1)+' hours']]);
@@ -154,7 +154,7 @@ function calc(){hB=num('bh')*10;hC=num('ch')*10;F=fit(hB,hC);const r=x=>Math.rou
  const q=strength(num('kg'));$('strout').innerHTML=rows([['Load on each wheel',q.wheel.toFixed(0)+' kg'],['Safety factor, sideways tipping',q.tip.toFixed(1)],['Safety factor, arm when pushed',q.arm.toFixed(1)],['Safety factor, arm if wheels lose support',q.lost.toFixed(1)]]);
  if(window.rebuild)rebuild()}
 // Parts list
-const P=[['Low barber chair','Seat adjusts 400–600 mm, reclining back, round fixed column, 650 mm base',1],['Saddle seat','About 400 mm wide, vinyl over dense foam, tilts up to 10°',1],['Gas lift post','620–850 mm seat height when fitted, rated for 150 kg or more',1],['Outer arm tube','Steel 60 × 40 × 3 mm, 550 mm long',1],['Inner arm tube','Steel 50 × 30 × 3 mm, 450 mm long',1],['Cross bar','Steel 50 × 30 × 3 mm, 520 mm long',1],['Hub bearings','Sealed, inside diameter to match the chair column',2],['Hub housing','Steel tube to match the bearings, 110 mm high',1],['Wheels','75 mm, rated 150 kg each, with hair guards',2],['Brake','Spring brake that grips under full seat load',1],['End stops','Steel blocks with rubber faces',2],['Bolts and paint','M10 bolts, lock nuts, floor anchors, primer and paint',1]];
+const P=[['Low barber chair','Seat adjusts 400–600 mm, reclining back, round fixed column, 650 mm base',1],['Saddle seat','About 400 mm wide, vinyl over dense foam, tilts up to 10°',1],['Gas lift post','620–850 mm seat height when fitted, rated for 150 kg or more',1],['Outer arm tube','Steel 70 × 50 × 4 mm, 550 mm long',1],['Inner arm tube','Steel 60 × 40 × 4 mm, 450 mm long',1],['Cross bar','Steel 60 × 40 × 4 mm, 680 mm long',1],['Hub bearings','Sealed, inside diameter to match the chair column',2],['Hub housing','Steel tube to match the bearings, 110 mm high',1],['Wheels','75 mm, rated 150 kg each, with hair guards',2],['Brake','Spring brake that grips under full seat load',1],['End stops','Steel blocks with rubber faces',2],['Bolts and paint','M10 bolts, lock nuts, floor anchors, primer and paint',1]];
 let saved={};try{saved=JSON.parse(localStorage.getItem('orbit-prices'))||{}}catch{}
 $('parts').tBodies[0].innerHTML=P.map((p,i)=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td class="n" data-l="Quantity">${p[2]}</td><td><input type="number" min="0" id="pr${i}" aria-label="Price for one: ${p[0]}" placeholder="Price"></td><td class="n" data-l="Cost" id="co${i}"></td></tr>`).join('');
 P.forEach((p,i)=>{if(isFinite(saved[i])&&saved[i]!==null)$('pr'+i).value=saved[i]});
@@ -180,8 +180,8 @@ try{const T=THREE,box=$('stage'),R=new T.WebGLRenderer({antialias:true});R.setPi
   limb(g,'steel',.015,V(0,c-.06,-.2),V(0,.12,-.42));cube(g,'steel',.34,.025,.14,0,.115,-.46);
   torso(g,'client',{y:c+.1,z:.13,z2:.16},c+.335*H,.32*k);limb(g,'skin',.045,V(0,c+.35*H,.165),V(0,c+.4*H,.17));const h=ball(g,'skin',.1,V(0,c+.455*H,.165));h.scale.set(.85,1.15,1);
   for(const s of[-1,1]){const n=V(s*.1,c+.075,.13-.43*k),f=V(s*.1,Math.max(.15,c+.08-.4*k),n.z-.08);limb(g,'client',.06,V(s*.1,c+.085,.1),n);limb(g,'client',.048,n,f);limb(g,'dark',.035,f,V(s*.1,f.y,f.z-.1));limb(g,'client',.04,V(s*.2*k,c+.32*H,.16),V(s*.24,c+.2,.06));limb(g,'client',.035,V(s*.24,c+.2,.06),V(s*.12,c+.17,-.14))}}
- function seat(g){const s=F.seat/1000;cyl(g,'red',.09,.09,0,.095,0);cube(g,'red',.06,.06,.7,0,.095,.36);cube(g,'red',.5,.04,.05,0,.095,.7);cyl(g,'red',.028,s-.3,0,.095+(s-.3)/2,.7);cyl(g,'steel',.015,s-.1,0,s/2,.7);
-  const t=ball(g,'red',.2,V(0,s-.035,.7));t.scale.set(.95,.2,.8);for(const x of[-.22,.22]){const w=cyl(g,'dark',.0375,.04,x,.0375,.7);w.rotation.x=Math.PI/2}}
+ function seat(g){const s=F.seat/1000;cyl(g,'red',.09,.09,0,.095,0);cube(g,'red',.06,.06,.7,0,.095,.36);cube(g,'red',.64,.04,.05,0,.095,.7);cyl(g,'red',.028,s-.3,0,.095+(s-.3)/2,.7);cyl(g,'steel',.015,s-.1,0,s/2,.7);
+  const t=ball(g,'red',.2,V(0,s-.035,.7));t.scale.set(.95,.2,.8);for(const x of[-.3,.3]){const w=cyl(g,'dark',.0375,.04,x,.0375,.7);w.rotation.x=Math.PI/2}}
  function barber(g){const H=hB/1000,k=H/1.7,c=F.cs/1000,Hc=hC/1000,s=standing?.5*H:F.seat/1000+.06,z=standing?.62:.7,zs=standing?.57:.655,sh=standing?.81*H:F.seat/1000+.335*H,e=standing?.63*H:F.elbow/1000;
   torso(g,'shirt',{y:s+.03,z,z2:zs},sh,.33*k);limb(g,'skin',.045,V(0,sh+.04,zs),V(0,sh+.1*k,zs-.01));const h=ball(g,'skin',.1,V(0,sh+.2*k,zs-.03));h.scale.set(.85,1.15,1);
   for(const d of[-1,1]){const hip=V(d*.1,s,z),a=V(d*(standing?.12:.17),.08,standing?.62:.6),n=knee(hip,a,.43*k,.46*k);n.x=d*(standing?.11:.21);limb(g,'dark',.065,hip,n);limb(g,'dark',.05,n,a);limb(g,'white',.038,a,V(a.x,.045,a.z-.14));
