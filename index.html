@@ -2,46 +2,70 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orbit barber chair</title>
-<meta name="claude:search" content="Concept design for a barber chair with a second seat for the hairdresser, carried on an arm that swings around the client. Shows a scaled side view, an interactive top view, dimensions, parts, a comparison of alternatives and prototype tests.">
+<meta name="claude:search" content="Complete project for a barber chair with a swinging seat for the barber. People move a 3D model, enter body heights to get seat settings, check strength, price the parts list, and follow requirements, build steps and tests. Also a hairdresser stool or salon chair design.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
 <style>
 /* VOICE: a clear product sheet for a workshop and a salon owner
    IDEA: enamelled barbershop signboard
-   PICTURE: side view to scale, barber seated behind a client
+   PICTURE: working 3D model of barber, client and swinging seat
    COLOUR and TYPE: petrol enamel, white, vinyl red; Barlow Condensed with Barlow
-   LAYOUT: enamel band with title and drawing, then plain reading sections */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d2029);--ink:light-dark(#10242d,#eaf2f4);--soft:light-dark(#48606b,#a9c0c9);--line:light-dark(#c9d6db,#2c4a57);--red:light-dark(#c8322b,#ff7a6e);--tint:light-dark(#e6f0f3,#14303c);--enamel:#114559;--on:#fff;--vinyl:#ff6b5e}
+   LAYOUT: enamel band with model and controls, then the project in build order */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d2029);--ink:light-dark(#10242d,#eaf2f4);--soft:light-dark(#48606b,#a9c0c9);--line:light-dark(#c9d6db,#2c4a57);--red:light-dark(#c8322b,#ff7a6e);--tint:light-dark(#e6f0f3,#14303c);--enamel:#114559;--on:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.in{max-width:1120px;margin:auto}
-.hero{background:var(--enamel);color:var(--on)}
-h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0 0 14px}
-h1{font-size:clamp(38px,5.5vw,52px)}h2{font-size:32px}
-p{max-width:66ch;margin:0 0 14px}
-.scroll{overflow-x:auto}
-figure{margin:20px 0 0}figcaption{font-size:15px;margin-top:8px;max-width:75ch}
-.side{display:block;width:100%;min-width:600px;height:auto}
-.tint{background:var(--tint)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;align-items:center}
-.plan{display:block;width:100%;max-width:480px;height:auto;margin:auto}
-label{display:block;font-weight:600}
-input[type=range]{width:100%;height:44px;accent-color:var(--red)}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;vertical-align:top;padding:11px 18px 11px 0;border-bottom:1px solid var(--line)}
-th{font-weight:600}.pick td{font-weight:600;color:var(--red)}
-li{margin-bottom:8px;max-width:66ch}ul,ol{padding-left:22px;margin:0}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-weight:600}}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+.hero{background:var(--enamel);color:var(--on)}.tint{background:var(--tint)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(36px,5.5vw,50px)}h2{font-size:32px}h3{font-size:23px}
+p{max-width:66ch;margin:0 0 14px}a{color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:10px}nav a{display:inline-flex;align-items:center;min-height:44px}
+.model{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px 36px;align-items:center}
+.stage{position:relative;height:clamp(340px,52vw,540px);background:#1c5a71;touch-action:pan-y;cursor:grab}
+.stage canvas{display:block;width:100%;height:100%}#fail{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center}
+.say{min-height:3.2em;margin-top:10px}
+label{display:block;font-weight:600}input,button{font:inherit}
+input[type=range]{width:100%;height:44px;accent-color:#ff6b5e}
+input[type=number]{width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--soft);background:var(--bg);color:var(--ink);font-size:16px}
+button{min-height:44px;padding:8px 16px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button.main{background:#fff;color:#114559;border-color:#fff;font-weight:600}button[aria-pressed=true]{background:#fff;color:#114559}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+:focus-visible{outline:3px solid #ff6b5e;outline-offset:3px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}dd{margin:0;font-weight:600;text-align:right;white-space:nowrap}
+.note{font-weight:600;margin-top:14px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;white-space:nowrap}#parts input{max-width:130px}
+li{margin-bottom:9px;max-width:66ch}ul,ol{padding-left:22px;margin:0}.scroll{overflow-x:auto}
+figure{margin:20px 0 0}figcaption{font-size:15px;margin-top:8px}.side{display:block;width:100%;min-width:600px;height:auto}
+@media(max-width:800px){.model,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack td.n{border:0;padding:3px 0;text-align:left}.stack td:first-child{font-weight:600}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--soft)}}
 </style></head><body>
-
 <header class="band hero"><div class="in">
 <h1>Orbit: a barber chair with a seat for the barber</h1>
-<p>The barber half-sits on a saddle seat that swings around the client on an arm. The floor carries the barber's weight, and the hands stay free.</p>
-<figure><div class="scroll" tabindex="0" role="region" aria-label="Side view drawing">
-<svg class="side" viewBox="0 0 1040 785" role="img" aria-label="Side view: a barber sits 750 mm high on a saddle seat joined by a 700 mm arm to the base of a client chair whose seat is 400 mm high" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Barlow,Segoe UI,sans-serif" font-size="20">
+<p>Barbers can serve 50 clients a day on their feet. Orbit gives the barber a saddle seat that swings around the client on an arm.</p>
+<div class="model"><div class="stage" id="stage"><div id="fail">Loading the 3D model. It needs an internet connection. If it does not appear, use the side drawing below.</div></div>
+<div><button class="main" id="play">Play one haircut</button>
+<p class="say" id="say" role="status">Press play, or drag the picture to look around.</p>
+<label for="swing">Barber position: <output id="where" for="swing"></output></label>
+<input type="range" id="swing" min="-135" max="135" value="35">
+<div class="btns"><button id="sit" aria-pressed="true">Sitting</button><button id="stand" aria-pressed="false">Standing</button></div>
+<b>View</b><div class="btns"><button data-v="1.1,.35">Angle</button><button data-v="-1.571,.06">Side</button><button data-v="0,.2">Back</button><button data-v="0,1.5">Top</button></div></div></div>
+<nav aria-label="Sections"><a href="#fit">Seat settings</a><a href="#needs">Requirements</a><a href="#parts-list">Parts and cost</a><a href="#build">Build</a><a href="#strength">Strength</a><a href="#tests">Tests</a><a href="#use">Use</a></nav>
+</div></header>
+
+<section class="band" id="fit"><div class="in"><h2>Find the right seat settings</h2>
+<p>Enter the two heights. The numbers and the 3D model change together.</p>
+<div class="two"><div class="fields">
+<div><label for="bh">Barber height (cm)</label><input type="number" id="bh" min="145" max="200" value="170"></div>
+<div><label for="ch">Client height (cm)</label><input type="number" id="ch" min="100" max="205" value="170"></div>
+<div><label for="cl">Clients per day</label><input type="number" id="cl" min="1" max="100" value="50"></div>
+<div><label for="mi">Minutes per client</label><input type="number" id="mi" min="1" max="120" value="12"></div>
+<div><label for="sh">Part of the cut done sitting (%)</label><input type="number" id="sh" min="0" max="100" value="65"></div></div>
+<div><dl id="fitout"></dl><p class="note" id="verdict" role="status"></p></div></div></div></section>
+
+<section class="band hero"><div class="in"><h2>Side drawing with dimensions</h2><figure><div class="scroll" tabindex="0" role="region" aria-label="Side view drawing"><svg class="side" viewBox="0 0 1040 785" role="img" aria-label="Side view: a barber sits 750 mm high on a saddle seat joined by a 700 mm arm to the base of a client chair whose seat is 400 mm high" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Barlow,Segoe UI,sans-serif" font-size="20">
 <path d="M40 700H1000" stroke="#fff" stroke-width="3"/>
 <!-- client chair -->
 <g stroke="#b9d3dc" fill="#b9d3dc"><rect x="230" y="688" width="260" height="12" rx="4"/><rect x="345" y="560" width="30" height="128"/><path d="M288 560L212 660H180" fill="none" stroke-width="9"/></g>
@@ -61,73 +85,123 @@ li{margin-bottom:8px;max-width:66ch}ul,ol{padding-left:22px;margin:0}
 <text x="864" y="540">Barber seat</text><text x="864" y="566" font-weight="600">750 mm</text><text x="864" y="592">range 620–850</text>
 <text x="500" y="762" text-anchor="middle">Swing arm 700 mm</text><text x="704" y="523">Gas lift post</text><text x="704" y="690">Twin wheels</text><text x="168" y="762" text-anchor="end">Hub bearing</text><text x="704" y="378">Saddle seat</text></g>
 </svg></div>
-<figcaption>Side view to scale, for a barber about 1.70 m tall. Red parts are new; the pale parts are a barber chair that goes lower than usual.</figcaption></figure>
-</div></header>
+<figcaption>To scale, for a barber and client about 1.70 m tall. Red parts are new.</figcaption></figure></div></section>
 
-<section class="band"><div class="in">
-<h2>Why this solves the problem</h2>
-<p>At 50 clients a day and about 12 minutes each, a barber works 10 hours on their feet. An ordinary stool fails because the barber keeps moving around the head and has to drag it along.</p>
-<ul>
-<li><b>The seat follows the barber.</b> A light push with the feet rolls it along the arc, always at the same distance from the client.</li>
-<li><b>The posture is half-sitting.</b> Hips stay above the knees and the saddle takes much of the weight off the legs and feet.</li>
-<li><b>The client sits low, the barber sits high.</b> With a normal chair height, a seated barber would work with raised arms. At 400 mm and 750 mm, the client's neck is only about 60 mm above the barber's elbows.</li>
-<li><b>Standing is still easy.</b> The barber steps off and pushes the seat to the side.</li>
-</ul></div></section>
-
-<section class="band tint"><div class="in two">
-<div><h2>It swings 270° around the client</h2>
-<p>Move the slider to see the barber reach both sides and the back. The client's feet block the front, so the arm stops there. For the fringe and front of the beard, turn the client chair or stand.</p>
-<label for="swing">Barber position: <output id="where" for="swing">behind</output></label>
-<input id="swing" type="range" min="-135" max="135" value="35">
-<p>Allow a clear floor circle about 1.8 m wide for each chair.</p></div>
-<figure style="margin:0"><svg class="plan" viewBox="0 0 520 540" role="img" aria-label="Top view: the barber seat swings on an arm through 270 degrees around the sides and back of the client" fill="none" stroke-linecap="round" font-family="Barlow,Segoe UI,sans-serif" font-size="18">
-<path d="M150 22H370" stroke="currentColor" stroke-width="6"/><text x="260" y="50" text-anchor="middle" fill="currentColor">Mirror</text>
-<path d="M136.3 146.3A175 175 0 1 0 383.7 146.3" stroke="currentColor" stroke-width="2" stroke-dasharray="3 9"/>
-<circle cx="260" cy="270" r="81" fill="#9dbcc7"/>
-<g id="orbit"><path d="M260 270V445" stroke="#d63f36" stroke-width="12"/><path d="M205 445H315" stroke="#d63f36" stroke-width="10"/><path d="M205 436V454M315 436V454" stroke="#10242d" stroke-width="12"/><ellipse cx="260" cy="445" rx="30" ry="36" fill="#d63f36"/><path d="M216 430L246 340M304 430L274 340" stroke="#d9b084" stroke-width="15"/><ellipse cx="260" cy="436" rx="54" ry="24" fill="#f3d9b8" stroke="#a87a4b" stroke-width="2"/><circle cx="260" cy="428" r="21" fill="#a87a4b"/></g>
-<rect x="200" y="215" width="120" height="112" rx="16" fill="#fff" stroke="#4c7b8c" stroke-width="3"/><path d="M240 250V165M280 250V165" stroke="#6fa3b5" stroke-width="22"/><rect x="215" y="146" width="90" height="18" rx="5" fill="#4c7b8c"/>
-<ellipse cx="260" cy="292" rx="55" ry="23" fill="#6fa3b5"/><circle cx="260" cy="292" r="22" fill="#2c5c6e"/>
-</svg></figure>
-</div></section>
-
-<section class="band"><div class="in">
-<h2>How it compares with other solutions</h2>
-<table class="stack"><thead><tr><th>Option</th><th>What it does well</th><th>Why it falls short</th></tr></thead><tbody>
-<tr><td>Thick anti-fatigue mat</td><td>Cheap and immediate</td><td>The barber still stands all day</td></tr>
-<tr><td>Rolling saddle stool</td><td>Available to buy now</td><td>Drifts away, and hair clogs five small wheels</td></tr>
-<tr><td>Wearable leg support</td><td>Goes everywhere with the barber</td><td>Costly, warm to wear and slow to put on</td></tr>
-<tr class="pick"><td>Orbit seat on an arm</td><td>Supports the barber all around the sides and back of the head</td><td>Needs a low client chair and 1.8 m of floor</td></tr>
+<section class="band" id="needs"><div class="in"><h2>What the chair must do</h2>
+<table class="stack"><thead><tr><th>Requirement</th><th>Target</th><th>How the design meets it</th></tr></thead><tbody>
+<tr><td>Take weight off the legs</td><td>Barber can sit for the neck, back and sides</td><td>Saddle seat for a half-sitting posture</td></tr>
+<tr><td>Follow the barber</td><td>270° around the client</td><td>Arm turns on a hub around the fixed column</td></tr>
+<tr><td>Keep arms low</td><td>Client's neck 50–150 mm above the barber's elbows</td><td>Client seat goes down to 400 mm</td></tr>
+<tr><td>Fit different barbers</td><td>About 1.45 to 1.93 m tall</td><td>Gas lift from 620 to 850 mm</td></tr>
+<tr><td>Carry the load safely</td><td>150 kg in use, 300 kg in testing</td><td>Two wheels directly under the seat carry the weight</td></tr>
+<tr><td>Not slow the work</td><td>Stand up or sit down in under 3 seconds</td><td>Open saddle with no armrests; arm pushes aside</td></tr>
+<tr><td>Stay clean</td><td>Wipes clean; hair does not stop the wheels</td><td>Vinyl cover and wheel hair guards</td></tr>
+<tr><td>Fit in the salon</td><td>Clear floor circle 1.8 m wide</td><td>700 mm arm, adjustable from 600 to 800 mm</td></tr>
 </tbody></table></div></section>
 
-<section class="band tint"><div class="in">
-<h2>Parts and starting dimensions</h2>
-<table class="stack"><thead><tr><th>Part</th><th>Specification</th><th>Reason</th></tr></thead><tbody>
-<tr><td>Saddle seat</td><td>Vinyl over dense foam, about 400 mm wide, tilts forward up to 10°</td><td>Open hips, easy to wipe clean</td></tr>
-<tr><td>Lift post</td><td>Gas lift, 620–850 mm seat height, lever under the saddle</td><td>Fits shorter and taller barbers</td></tr>
-<tr><td>Swing arm</td><td>60 × 40 × 3 mm steel tube, telescopes 600–800 mm</td><td>Keeps the seat at a chosen reach</td></tr>
-<tr><td>Hub</td><td>Two bearings around the fixed column, stops at 270°</td><td>The arm turns without turning the client</td></tr>
-<tr><td>Wheels</td><td>Two 75 mm wheels set 440 mm apart, with hair guards and a brake that grips when the barber sits down fully</td><td>Carries the weight and resists tipping sideways</td></tr>
-<tr><td>Client chair</td><td>Seat adjusts 400–600 mm, reclining back, 650 mm steel base plate bolted to the floor</td><td>Brings the head down to the barber's hands</td></tr>
-<tr><td>Load target</td><td>150 kg working load on the barber seat</td><td>Test at 300 kg before anyone uses it</td></tr>
-</tbody></table></div></section>
+<section class="band tint" id="parts-list"><div class="in"><h2>Parts and cost for one prototype</h2>
+<p>Ask local suppliers for prices and type them here. The total updates, and this browser remembers your prices.</p>
+<table class="stack" id="parts"><thead><tr><th>Part</th><th>What to ask for</th><th class="n">Quantity</th><th>Price for one</th><th class="n">Cost</th></tr></thead><tbody></tbody>
+<tfoot><tr><td colspan="4"><b>Total</b></td><td class="n"><b id="total">0</b></td></tr></tfoot></table>
+<h3 style="margin-top:28px">Workshop tools</h3><p>Steel saw, welding machine, drill, angle grinder, spanners, spirit level, tape measure, and welding mask, gloves and eye protection. Hire a trained welder for the arm and hub.</p></div></section>
 
-<section class="band"><div class="in two" style="align-items:start">
-<div><h2>During one haircut</h2><ol>
-<li>Lower the client, then set your own seat so your elbows hang just below the client's neck.</li>
-<li>Sit for the neck, back and both sides.</li>
-<li>Recline the client or stand for the top, which is about 290 mm above your elbows.</li>
-<li>Stand and walk a little between clients. Sitting without a break is tiring too.</li></ol></div>
-<div><h2>Build and test it first</h2><ol>
-<li>Make a rough wooden and steel model to check heights and knee space.</li>
-<li>Build one arm and hub on an existing barber chair.</li>
-<li>Test strength, side tipping, the brake and hair in the wheels.</li>
-<li>Let five barbers use it for a week. Record leg and back pain and time per client, with and without it.</li></ol></div>
-</div><div class="in"><p style="margin-top:28px;color:var(--soft)">This is a concept. Body measurements are typical adult values and the 12 minutes is an assumption. An engineer should check the arm, hub and base before production.</p></div></section>
+<section class="band" id="build"><div class="in"><h2>Build it in this order</h2><ol>
+<li><b>Make a mock-up.</b> Use wood and cardboard at the sizes in the side drawing. Sit on a strong stool at the barber height and check knee space and reach.</li>
+<li><b>Prepare the client chair.</b> Check that its seat goes down to 400 mm and that at least 110 mm of fixed, round column is free above the base plate. Bolt the base to a concrete floor.</li>
+<li><b>Make the hub.</b> Fit the two bearings in the steel housing, one above the other, around the fixed column. It must turn freely without rocking.</li>
+<li><b>Make the arm.</b> Weld the 60 × 40 mm tube to the hub. Slide the 50 × 30 mm tube inside it, keep at least 150 mm of overlap, and lock it with two bolts.</li>
+<li><b>Add the wheel frame.</b> Weld the 520 mm cross bar under the post position. Fit the wheels 440 mm apart, pointing along the curve.</li>
+<li><b>Fit the post and saddle.</b> Put the gas lift directly above the wheel line, then bolt on the saddle. Never cut, weld or open the gas lift.</li>
+<li><b>Add the stops and brake.</b> Set the stops at 135° on each side. Adjust the brake so it grips when the barber sits down fully.</li>
+<li><b>Finish.</b> Round every sharp edge, paint the steel, fit the hair guards, then do all the tests below.</li></ol></div></section>
 
+<section class="band tint" id="strength"><div class="in"><h2>First strength check</h2>
+<div class="two"><div><label for="kg">Barber weight to check (kg)</label><input type="number" id="kg" min="40" max="200" value="150" style="max-width:180px">
+<p style="margin-top:14px">A safety factor of 2 means the part should hold twice the load. The calculation assumes a 700 mm arm, ordinary 235 MPa steel, and a sideways push of 20% of body weight at 750 mm.</p></div>
+<div><dl id="strout"></dl></div></div>
+<p class="note">The tipping and lost-wheel results are the weak points. Have an engineer review them, along with the welds, hub and floor bolts, which are not calculated here.</p>
+<details><summary>Show the formulas</summary><p style="margin-top:10px">Wheel load = weight ÷ 2. Push moment = 0.20 × weight × 9.81 × 0.75 m. Tipping resistance = weight × 9.81 × 0.22 m. Lost-wheel moment = weight × 9.81 × 0.70 m. Arm stress = moment ÷ 5,685 mm³, the section modulus of the smaller 50 × 30 × 3 mm tube. Safety factor = 235 ÷ stress.</p></details></div></section>
+
+<section class="band" id="tests"><div class="in"><h2>Test before anyone works on it</h2>
+<table class="stack"><thead><tr><th>Test</th><th>What to do</th><th>Pass when</th></tr></thead><tbody>
+<tr><td>Static load</td><td>Place 300 kg of sandbags on the seat for 10 minutes, with people standing clear</td><td>No crack, bend or sinking</td></tr>
+<tr><td>Tipping</td><td>Load 75 kg, then pull sideways at 750 mm height with 150 N (about 15 kg on a spring scale)</td><td>Both wheels stay on the floor</td></tr>
+<tr><td>Swing</td><td>Swing from stop to stop 5,000 times with 75 kg</td><td>Hub still turns smoothly with no new looseness</td></tr>
+<tr><td>Brake</td><td>Sit down fully and push sideways by hand</td><td>Seat does not roll</td></tr>
+<tr><td>Hair</td><td>Roll through cut hair for 15 minutes</td><td>Wheels still turn; cleaning takes under 2 minutes</td></tr>
+<tr><td>Barber trial</td><td>After all other tests pass, five barbers work one week with it and one week without</td><td>Less leg and back pain, with no slower service</td></tr>
+</tbody></table>
+<p style="margin-top:18px">In the trial, ask each barber at the end of every day to score leg pain and back pain from 0 to 10. Also record the number of clients and the minutes for each cut.</p></div></section>
+
+<section class="band tint" id="use"><div class="in two"><div><h2>How a barber uses it</h2><ol>
+<li>Seat the client and lower the client chair.</li><li>Sit on the saddle with both feet on the floor. Adjust it until your hips are higher than your knees.</li><li>Push lightly with your feet to swing to the side you are cutting.</li><li>Stand for the top and fringe, or recline the client.</li><li>Stand and walk a little between clients.</li></ol></div>
+<div><h2>Care and safety</h2><ul><li>Wipe the saddle and arm, and remove hair from the wheels, every day.</li><li>Check bolts, stops and brake every week.</li><li>Park the arm at one side when clients get in or out.</li><li>Stop using it if it rocks, cracks or sinks.</li></ul></div></div>
+<div class="in"><p style="margin-top:28px;color:var(--soft)">This is a design for a prototype, not a tested product. Seat settings use typical body proportions, and the haircut minutes and sitting share are example values you can change.</p></div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>{
-const s=document.getElementById('swing'),o=document.getElementById('orbit'),w=document.getElementById('where');
-const draw=()=>{const a=+s.value,b=Math.abs(a),side=a>0?'left':'right';
-o.setAttribute('transform',`rotate(${a} 260 270)`);
-w.textContent=b<15?'directly behind':b<65?`behind, client's ${side}`:b<105?`client's ${side} side`:`front ${side} of client`};
-s.addEventListener('input',draw);draw();
+const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const num=id=>{const e=$(id),v=parseFloat(e.value);return clamp(isFinite(v)?v:+e.defaultValue,+e.min,+e.max)};
+const rows=a=>a.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+// All lengths in mm. Body proportions are fractions of standing height.
+function fit(barber,client){const seat=clamp(.44*barber,620,850),elbow=seat+.14*barber,cs=clamp(elbow+60-.382*client,400,600);
+ return{seat,elbow,cs,neck:cs+.382*client-elbow,top:cs+.518*client-elbow}}
+function strength(kg){const W=kg*9.81,Z=5685,push=.2*W*.75,lost=W*.7;return{wheel:kg/2,tip:W*.22/push,arm:235/(push*1000/Z),lost:235/(lost*1000/Z)}}
+let F,hB,hC;
+function calc(){hB=num('bh')*10;hC=num('ch')*10;F=fit(hB,hC);const r=x=>Math.round(x/5)*5,h=num('cl')*num('mi')/60,s=h*num('sh')/100;
+ $('fitout').innerHTML=rows([['Set barber seat to',r(F.seat)+' mm'],['Set client seat to',r(F.cs)+' mm'],["Client's neck above barber's elbows",Math.round(F.neck)+' mm'],['Top of head above elbows',Math.round(F.top)+' mm'],['Standing time without Orbit',h.toFixed(1)+' hours'],['Standing time with Orbit',(h-s).toFixed(1)+' hours']]);
+ $('verdict').textContent=F.neck>150?'This client is tall for this barber. Recline the client, or stand for more of the cut.':F.neck<0?'This client is low for this barber. Use a booster cushion on the client seat.':'Good fit. Sit for the neck, back and sides; stand for the top.';
+ const q=strength(num('kg'));$('strout').innerHTML=rows([['Load on each wheel',q.wheel.toFixed(0)+' kg'],['Safety factor, sideways tipping',q.tip.toFixed(1)],['Safety factor, arm when pushed',q.arm.toFixed(1)],['Safety factor, arm if wheels lose support',q.lost.toFixed(1)]]);
+ if(window.rebuild)rebuild()}
+// Parts list
+const P=[['Low barber chair','Seat adjusts 400–600 mm, reclining back, round fixed column, 650 mm base',1],['Saddle seat','About 400 mm wide, vinyl over dense foam, tilts up to 10°',1],['Gas lift post','620–850 mm seat height when fitted, rated for 150 kg or more',1],['Outer arm tube','Steel 60 × 40 × 3 mm, 550 mm long',1],['Inner arm tube','Steel 50 × 30 × 3 mm, 450 mm long',1],['Cross bar','Steel 50 × 30 × 3 mm, 520 mm long',1],['Hub bearings','Sealed, inside diameter to match the chair column',2],['Hub housing','Steel tube to match the bearings, 110 mm high',1],['Wheels','75 mm, rated 150 kg each, with hair guards',2],['Brake','Spring brake that grips under full seat load',1],['End stops','Steel blocks with rubber faces',2],['Bolts and paint','M10 bolts, lock nuts, floor anchors, primer and paint',1]];
+let saved={};try{saved=JSON.parse(localStorage.getItem('orbit-prices'))||{}}catch{}
+$('parts').tBodies[0].innerHTML=P.map((p,i)=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td class="n" data-l="Quantity">${p[2]}</td><td><input type="number" min="0" id="pr${i}" aria-label="Price for one: ${p[0]}" placeholder="Price"></td><td class="n" data-l="Cost" id="co${i}"></td></tr>`).join('');
+P.forEach((p,i)=>{if(isFinite(saved[i])&&saved[i]!==null)$('pr'+i).value=saved[i]});
+function cost(){let t=0;const s={};P.forEach((p,i)=>{const v=Math.max(0,parseFloat($('pr'+i).value)||0);if(v)s[i]=v;t+=v*p[2];$('co'+i).textContent=v?(v*p[2]).toLocaleString():'–'});$('total').textContent=t.toLocaleString();try{localStorage.setItem('orbit-prices',JSON.stringify(s))}catch{}}
+$('parts').addEventListener('input',cost);cost();
+// 3D model, in metres. Client faces -z; the barber seat turns around the y axis.
+let standing=false,az=1.1,el=.35,render=()=>{},timer=0;
+function place(){const a=+$('swing').value,b=Math.abs(a),s=a>0?'right':'left';$('where').textContent=b<15?'directly behind':b<65?`behind, client's ${s}`:b<105?`client's ${s} side`:`front ${s} of client`}
+function pose(v){standing=v;$('sit').setAttribute('aria-pressed',!v);$('stand').setAttribute('aria-pressed',v)}
+function update(){place();if(window.rebuild)rebuild()}
+try{const T=THREE,box=$('stage'),R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
+ const S=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.1,30);S.background=new T.Color('#1c5a71');
+ S.add(new T.HemisphereLight('#ffffff','#54707c',.85));const sun=new T.DirectionalLight('#ffffff',.6);sun.position.set(3,5,4);S.add(sun);
+ const M={};for(const[k,c]of Object.entries({red:'#f0564a',white:'#f4f8fa',steel:'#a9c3cd',dark:'#12262f',client:'#6fb0c6',skin:'#b07a50',shirt:'#f3d9b8',floor:'#2b6c84',zone:'#3a7f98'}))M[k]=new T.MeshLambertMaterial({color:c});
+ let G=null;const V=(x,y,z)=>new T.Vector3(x,y,z);
+ const add=(p,g,m,x,y,z)=>{const o=new T.Mesh(g,M[m]);o.position.set(x,y,z);p.add(o);return o};
+ const cube=(p,m,w,h,d,x,y,z)=>add(p,new T.BoxGeometry(w,h,d),m,x,y,z),cyl=(p,m,r,h,x,y,z)=>add(p,new T.CylinderGeometry(r,r,h,40),m,x,y,z),ball=(p,m,r,v)=>add(p,new T.SphereGeometry(r,20,14),m,v.x,v.y,v.z);
+ const limb=(p,m,r,a,b)=>{const d=b.clone().sub(a),o=add(p,new T.CylinderGeometry(r,r,d.length(),16),m,(a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());ball(p,m,r,a);ball(p,m,r,b)};
+ const torso=(p,m,hip,sh,w)=>{limb(p,m,.085,V(-w/2,sh,hip.z2),V(w/2,sh,hip.z2));for(const x of[-.3,0,.3])limb(p,m,.095,V(x*w,hip.y,hip.z),V(x*w,sh-.03,hip.z2))};
+ const knee=(h,a,l1,l2)=>{const dy=a.y-h.y,dz=a.z-h.z,d=Math.min(Math.hypot(dy,dz),l1+l2-.001),t=Math.atan2(-dz,-dy)+Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1));return V(0,h.y-l1*Math.cos(t),h.z-l1*Math.sin(t))};
+ function client(g){const c=F.cs/1000,k=hC/1700,H=hC/1000;
+  cyl(g,'steel',.325,.03,0,.015,0);cyl(g,'steel',.04,c-.05,0,(c-.05)/2,0);cube(g,'white',.5,.06,.48,0,c-.03,0);const b=cube(g,'white',.46,.52,.06,0,c+.25,.275);b.rotation.x=.1;
+  limb(g,'steel',.015,V(0,c-.06,-.2),V(0,.12,-.42));cube(g,'steel',.34,.025,.14,0,.115,-.46);
+  torso(g,'client',{y:c+.1,z:.13,z2:.16},c+.335*H,.32*k);limb(g,'skin',.045,V(0,c+.35*H,.165),V(0,c+.4*H,.17));const h=ball(g,'skin',.1,V(0,c+.455*H,.165));h.scale.set(.85,1.15,1);
+  for(const s of[-1,1]){const n=V(s*.1,c+.075,.13-.43*k),f=V(s*.1,Math.max(.15,c+.08-.4*k),n.z-.08);limb(g,'client',.06,V(s*.1,c+.085,.1),n);limb(g,'client',.048,n,f);limb(g,'dark',.035,f,V(s*.1,f.y,f.z-.1));limb(g,'client',.04,V(s*.2*k,c+.32*H,.16),V(s*.24,c+.2,.06));limb(g,'client',.035,V(s*.24,c+.2,.06),V(s*.12,c+.17,-.14))}}
+ function seat(g){const s=F.seat/1000;cyl(g,'red',.09,.09,0,.095,0);cube(g,'red',.06,.06,.7,0,.095,.36);cube(g,'red',.5,.04,.05,0,.095,.7);cyl(g,'red',.028,s-.3,0,.095+(s-.3)/2,.7);cyl(g,'steel',.015,s-.1,0,s/2,.7);
+  const t=ball(g,'red',.2,V(0,s-.035,.7));t.scale.set(.95,.2,.8);for(const x of[-.22,.22]){const w=cyl(g,'dark',.0375,.04,x,.0375,.7);w.rotation.x=Math.PI/2}}
+ function barber(g){const H=hB/1000,k=H/1.7,c=F.cs/1000,Hc=hC/1000,s=standing?.5*H:F.seat/1000+.06,z=standing?.62:.7,zs=standing?.57:.655,sh=standing?.81*H:F.seat/1000+.335*H,e=standing?.63*H:F.elbow/1000;
+  torso(g,'shirt',{y:s+.03,z,z2:zs},sh,.33*k);limb(g,'skin',.045,V(0,sh+.04,zs),V(0,sh+.1*k,zs-.01));const h=ball(g,'skin',.1,V(0,sh+.2*k,zs-.03));h.scale.set(.85,1.15,1);
+  for(const d of[-1,1]){const hip=V(d*.1,s,z),a=V(d*(standing?.12:.17),.08,standing?.62:.6),n=knee(hip,a,.43*k,.46*k);n.x=d*(standing?.11:.21);limb(g,'dark',.065,hip,n);limb(g,'dark',.05,n,a);limb(g,'white',.038,a,V(a.x,.045,a.z-.14));
+   const el=V(d*.25*k,e,zs-.06),ha=V(d*.075,c+(standing?.505:.4)*Hc,.3);limb(g,'shirt',.045,V(d*.2*k,sh-.01,zs),el);limb(g,'skin',.036,el,ha);if(d>0)limb(g,'dark',.02,ha,V(.05,ha.y+.02,.255))}}
+ window.rebuild=()=>{if(G){S.remove(G);G.traverse(o=>o.geometry&&o.geometry.dispose())}G=new T.Group();S.add(G);const a=+$('swing').value*Math.PI/180;
+  cyl(G,'floor',1.5,.02,0,-.012,0);cyl(G,'zone',.9,.004,0,0,0);cube(G,'white',1.1,1.1,.03,0,1.35,-1.3);cube(G,'steel',1.0,1.0,.032,0,1.35,-1.296);client(G);
+  const A=new T.Group(),B=new T.Group();A.rotation.y=standing?a+(a>0?-1.15:1.15):a;B.rotation.y=a;seat(A);barber(B);G.add(A,B);render()};
+ render=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d=w/h<1.1?4.6:3.9;cam.position.set(d*Math.sin(az)*Math.cos(el),.85+d*Math.sin(el),d*Math.cos(az)*Math.cos(el));cam.lookAt(0,.85,0);R.render(S,cam)};
+ $('fail').remove();box.append(R.domElement);R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','3D model of a barber on the swinging seat behind a seated client');
+ const ro=new ResizeObserver(()=>render());ro.observe(box);let drag=null;
+ box.onpointerdown=e=>{drag=[e.clientX,e.clientY];box.setPointerCapture(e.pointerId)};box.onpointermove=e=>{if(!drag)return;az-=(e.clientX-drag[0])*.008;el=clamp(el+(e.clientY-drag[1])*.006,.03,1.5);drag=[e.clientX,e.clientY];render()};box.onpointerup=box.onpointercancel=()=>drag=null;
+}catch(e){const f=$('fail');if(f)f.textContent='The 3D model could not start. Connect to the internet and reload, or use the side drawing below. The calculators still work.'}
+function stop(msg){cancelAnimationFrame(timer);timer=0;$('play').textContent='Play one haircut';if(msg)$('say').textContent=msg}
+$('play').onclick=()=>{if(timer)return stop('Stopped.');const t0=performance.now();$('play').textContent='Stop';let last='';
+ const step=t=>{const s=(t-t0)/1000;if(s>14)return pose(false),$('swing').value=35,update(),stop('Finished. The seat is ready for the next client.');
+  const st=s>=10,a=s<2?0:s<5?-110*(s-2)/3:s<10?-110+220*(s-5)/5:20;pose(st);$('swing').value=Math.round(a);
+  const m=s<2?'Sitting behind the client to cut the neck.':s<5?"Swinging to the client's left side.":s<10?"Swinging around the back to the client's right side.":'Standing to finish the top. The seat is pushed aside.';if(m!==last)$('say').textContent=last=m;update();timer=requestAnimationFrame(step)};
+ timer=requestAnimationFrame(step)};
+$('swing').oninput=()=>{stop();update()};$('sit').onclick=()=>{stop();pose(false);update()};$('stand').onclick=()=>{stop();pose(true);update()};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{[az,el]=b.dataset.v.split(',').map(Number);render()});
+for(const id of['bh','ch','cl','mi','sh','kg']){$(id).oninput=calc;$(id).onchange=e=>{e.target.value=num(id);calc()}}
+calc();place();
 }</script></body></html>
